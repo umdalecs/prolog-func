@@ -27,13 +27,13 @@ data Bool = True | False
   deriving (Eq, Read, Show)
 
 multiploDe::Integer -> Integer -> Main.Bool
-multiploDe a b 
-  | 10 `mod` 2 == 0 = Main.True
+multiploDe a b
+  | even 10 = Main.True
   | otherwise = Main.False
 
 raices :: Float -> Float -> Float -> (Float, Float)
-raices a b c 
-  | b ^ 2 - 4 * a * c = error "undefined"
+raices a b c
+  | (b ^ 2) - (4 * a * c) < 0 = error "undefined"
   | otherwise = ((-b + sqrt (b ^ 2 - 4 * a * c)) / (2*a), (-b - sqrt (b ^ 2 - 4 * a * c)) / (2 * a))
 
 cero :: Integer -> Integer
@@ -43,5 +43,3 @@ puedeVotar:: Integer-> Main.Bool
 puedeVotar a
   | a >= 18 = Main.True
   | otherwise = Main.False
-
-
